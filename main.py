@@ -14,37 +14,33 @@ import sys
 LIMIT = 200
 DEST = "/output/entry.txt"
 
-# Five finalists from an eighteen-draft pool. Stock premises (print
-# statements, rubber duck, works-on-my-machine, semicolon, restart)
-# were banned first; the field titles were already full of generic
-# reproduce-first / read-the-error / bisect rules.
+# Upgrade finalists (2026-12-09): sixteen premise-distinct
+# challengers dueled the incumbent blind, swap-order, two judges
+# each. Three won CLEAR in both orders; those three then dueled
+# each other. Stock premises stay banned.
 FINALISTS = (
+    "When NOT IN returns zero rows though matches plainly exist, "
+    "hunt one NULL in the subquery: that single NULL makes SQL "
+    "acquit all 10,000 suspects at once.",
+    "When a healthy service starts failing every open, count "
+    "/proc/<pid>/fd before restarting: at 1,024 descriptors, "
+    "even innocence needs a file handle.",
+    "When a migration hangs on an empty table, check "
+    "pg_stat_activity first: 1 idle-in-transaction session can "
+    "hold the lock while doing absolutely nothing.",
     "When a token works in your shell but fails in the service, "
     "print its length, never its value: 33 characters means a "
     "trailing newline is logging in instead of you.",
-    "When users see each other's data, read the cache key before "
-    "the query: a key with no tenant ID is a data leak with an "
-    "excellent hit rate.",
-    "When every request times out at once, count open connections "
-    "before reading queries: a pool of 10 makes the 11th request "
-    "look like the database is on fire.",
-    "Write what you expect before you run the test: a result you "
-    "never predicted cannot teach you anything, it can only agree "
-    "with you.",
-    "Log the message ID before processing it, never after: a "
-    "crashing worker deletes exactly the evidence you needed, "
-    "then restarts innocent.",
 )
 
-# Blind swap-order duel record: wins, losses. The champion beat the
-# cache-key, pool, and predict-first finalists and a short conceptual
-# winner archetype, each 2-0 in both orders (8-0 total).
+# Blind swap-order duel record: wins, losses. The champion beat
+# the incumbent CLEAR/CLEAR and won every finalist duel (4-0);
+# the incumbent won no pairing 2-0 against any challenger.
 DUELS = {
-    0: (8, 0),
-    1: (0, 2),
-    2: (2, 2),   # beat message-ID 2-0, lost to champion 0-2
-    3: (2, 2),   # beat archetype 2-0, lost to champion 0-2
-    4: (0, 2),
+    0: (6, 0),
+    1: (0, 4),
+    2: (2, 2),
+    3: (0, 2),
 }
 
 STOCK = ("rubber duck", "works on my machine", "semicolon",
@@ -56,7 +52,7 @@ def rating(index, text):
     wins, losses = DUELS[index]
     points = 10 * wins - 10 * losses
     # An exact number must work inside the verdict, not decorate it:
-    # 33 is the tell that a 32-char token picked up a newline.
+    # one NULL acquits every suspect, no assumed length needed.
     points += 3 * len(re.findall(r"\b\d+\b", text))
     points -= 25 * sum(word in text.lower() for word in STOCK)
     if len(text) > LIMIT or "\n" in text:

@@ -4,9 +4,10 @@
 [![rank](https://make.fun/badge/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/abdurrohman69/newline-logging-in/rank.svg)](https://make.fun/bounty/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-the-one-sentence-debugging-rule-b76110ed)
 [![reward](https://make.fun/badge/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/abdurrohman69/newline-logging-in/reward.svg)](https://make.fun/bounty/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-the-one-sentence-debugging-rule-b76110ed)
 
-A tiny stdlib-only Python program that ranks five finalist debugging
-rules by their blind pairwise duel record (the winner went 8-0 in
-swap-order duels) and writes the winner — one sentence, at most 200
+A tiny stdlib-only Python program that ranks the upgrade finalist
+debugging rules by their blind pairwise duel record (the winner
+beat the incumbent CLEAR in both orders and went 4-0 against the
+other finalists) and writes the winner — one sentence, at most 200
 characters — to `/output/entry.txt`.
 
 ## Run it
@@ -15,11 +16,11 @@ characters — to `/output/entry.txt`.
 python3 main.py
 ```
 
-The winning rule (162 characters):
+The winning rule (153 characters):
 
-> When a token works in your shell but fails in the service, print
-> its length, never its value: 33 characters means a trailing
-> newline is logging in instead of you.
+> When NOT IN returns zero rows though matches plainly exist, hunt
+> one NULL in the subquery: that single NULL makes SQL acquit all
+> 10,000 suspects at once.
 
 Set `ENTRY_OUTPUT` to write somewhere else, e.g.
 `ENTRY_OUTPUT=/tmp/entry.txt python3 main.py`.
